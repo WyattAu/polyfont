@@ -19,6 +19,7 @@ gpu = []
 polyfont-core.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
+text-kit.workspace = true
 fontdb = { version = "0.23", optional = true }
 tiny-skia = { version = "0.11", optional = true }
 

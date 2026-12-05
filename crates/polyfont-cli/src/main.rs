@@ -489,10 +489,10 @@ fn cmd_font_install(families: &[String]) -> Result<()> {
 }
 
 fn cmd_font_preview(family: &str, text: &str) -> Result<String> {
-    let escaped = text
-        .replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;");
+    // SVG (XML) text content: text-kit's escape_xml covers the five XML
+    // predefined entities (the old inline chain left quotes raw, legal
+    // in text nodes but the explicit form is safer in the emitted file).
+    let escaped = text_kit::escape_xml(text);
     let width = text.chars().count() as u32 * 9;
     let height = 30u32;
 

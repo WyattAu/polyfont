@@ -26,6 +26,7 @@
 use std::collections::HashMap;
 
 use polyfont_core::{FontSpec, PolyfontEngine, TokenInfo};
+use text_kit::escape_xml;
 use thiserror::Error;
 use tracing::info;
 
@@ -914,7 +915,7 @@ impl RenderEngine {
                 let m = self.cache.get_or_default(family);
 
                 let fg_color = format!("#{}", self.config.foreground_color);
-                let escaped_text = xml_escape(&token.text);
+                let escaped_text = escape_xml(&token.text);
                 svg_parts.push(format!(
                     r#"  <text x="{:.1}" y="{:.1}" font-family="{}" font-size="{}" fill="{}">{}</text>"#,
                     x,
@@ -1088,22 +1089,6 @@ mod svg {
             width, height, width, height
         )
     }
-}
-
-/// Escape text for use in SVG/XML content.
-fn xml_escape(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    for ch in s.chars() {
-        match ch {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            '\'' => out.push_str("&apos;"),
-            _ => out.push(ch),
-        }
-    }
-    out
 }
 
 // ---------------------------------------------------------------------------
@@ -1804,27 +1789,27 @@ mod tests {
     }
 
     // -----------------------------------------------------------------------
-    // xml_escape tests
+    // escape_xml tests
     // -----------------------------------------------------------------------
 
     #[test]
     fn test_xml_escape_basic() {
-        assert_eq!(xml_escape("hello"), "hello");
+        assert_eq!(escape_xml("hello"), "hello");
     }
 
     #[test]
     fn test_xml_escape_ampersand() {
-        assert_eq!(xml_escape("a&b"), "a&amp;b");
+        assert_eq!(escape_xml("a&b"), "a&amp;b");
     }
 
     #[test]
     fn test_xml_escape_lt_gt() {
-        assert_eq!(xml_escape("<tag>"), "&lt;tag&gt;");
+        assert_eq!(escape_xml("<tag>"), "&lt;tag&gt;");
     }
 
     #[test]
     fn test_xml_escape_quotes() {
-        assert_eq!(xml_escape("a\"b'c"), "a&quot;b&apos;c");
+        assert_eq!(escape_xml("a\"b'c"), "a&quot;b&apos;c");
     }
 
     // -----------------------------------------------------------------------

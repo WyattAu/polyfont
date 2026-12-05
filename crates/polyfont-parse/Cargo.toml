@@ -31,7 +31,10 @@ toml = ["dep:tree-sitter-toml"]
 lua = ["dep:tree-sitter-lua"]
 
 [dependencies.tree-sitter-rust]
-version = "0.10.0"
+# 0.23 to match the sibling grammars and the pinned lock (0.23.3); the
+# stale "^0.10.0" req made every fresh resolve fail (lock inconsistency,
+# pre-existing before the text-kit absorb).
+version = "0.23"
 optional = true
 
 [dependencies.tree-sitter-typescript]
