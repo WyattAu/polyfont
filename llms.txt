@@ -1,0 +1,22 @@
+# polyfont
+
+> CLI tool for polyfont multi-font configuration. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [polyfont-cli](https://docs.rs/polyfont-cli): v0.10.0, CLI tool for polyfont multi-font configuration
+- [polyfont-config](https://docs.rs/polyfont-config): v0.10.0, Configuration file parsing for polyfont
+- [polyfont-core](https://docs.rs/polyfont-core): v0.10.0, Core types and traits for polyfont multi-font rendering
+- [polyfont-fonts](https://docs.rs/polyfont-fonts): v0.10.0, Cross-platform font discovery and management for polyfont
+- [polyfont-lsp](https://docs.rs/polyfont-lsp): v0.10.0, LSP server for polyfont multi-font rendering
+- [polyfont-parse](https://docs.rs/polyfont-parse): v0.10.0, Tree-sitter-based token parsing for polyfont
+- [polyfont-render](https://docs.rs/polyfont-render): v0.10.0, Custom multi-font rendering engine for polyfont
+- [polyfont-scope](https://docs.rs/polyfont-scope): v0.10.0, TextMate scope matching and resolution for polyfont
+- [polyfont-themes](https://docs.rs/polyfont-themes): v0.10.0, Theme import, export, and registry for polyfont
+
+## Docs
+
+- [polyfont site](https://polyfont.wyattau.com/)
+- [Source](https://github.com/WyattAu/polyfont)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
