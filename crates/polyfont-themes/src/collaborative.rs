@@ -116,10 +116,17 @@ fn chrono_now_or_empty() -> String {
         .unwrap_or_default()
 }
 
+/// Shared HTTP client: reuses the connection + TLS pool across theme
+/// fetches (audit 2026-12-09: per-call `Client::new()` re-handshaked
+/// TLS on every request).
+#[cfg(feature = "download")]
+static SHARED_CLIENT: std::sync::LazyLock<reqwest::blocking::Client> =
+    std::sync::LazyLock::new(reqwest::blocking::Client::new);
+
 #[cfg(feature = "download")]
 impl ThemeShare {
     fn fetch_from_url_impl(url: &str) -> Result<PolyfontConfig, ThemeError> {
-        let response = reqwest::blocking::Client::new()
+        let response = SHARED_CLIENT
             .get(url)
             .send()
             .map_err(|e| ThemeError::Io(std::io::Error::other(e.to_string())))?;

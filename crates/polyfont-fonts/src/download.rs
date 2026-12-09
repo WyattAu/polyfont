@@ -18,6 +18,18 @@ pub struct FontSourceInfo {
     pub license: String,
 }
 
+/// Shared HTTP client: reuses the connection + TLS pool across downloads
+/// (audit 2026-12-09: per-call `Client::builder()` re-handshaked TLS on
+/// every fetch).
+#[cfg(feature = "download")]
+static SHARED_CLIENT: std::sync::LazyLock<reqwest::blocking::Client> =
+    std::sync::LazyLock::new(|| {
+        reqwest::blocking::Client::builder()
+            .user_agent("polyfont")
+            .build()
+            .expect("static client config (user_agent only) cannot fail to build")
+    });
+
 static KNOWN_FONTS: std::sync::LazyLock<Vec<FontSourceInfo>> = std::sync::LazyLock::new(|| {
     vec![
         FontSourceInfo {
@@ -270,12 +282,7 @@ impl FontDownloader {
             }
         };
 
-        let client = reqwest::blocking::Client::builder()
-            .user_agent("polyfont")
-            .build()
-            .map_err(|e| {
-                FontError::DiscoveryFailed(format!("failed to create HTTP client: {e}"))
-            })?;
+        let client = &*SHARED_CLIENT;
 
         let response = client
             .get(&url)
